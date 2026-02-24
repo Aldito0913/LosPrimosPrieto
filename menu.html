@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LosPrimosPrieto - Menú Principal</title>
+    
+    <!-- Pre-apply theme early to avoid flash -->
+    <script> (function(){ try{ var t=localStorage.getItem('lpp_theme'); if(t) document.documentElement.setAttribute('data-theme', t); }catch(e){} })(); </script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body class="menu-body">
+    
+    <!-- Header/Navbar -->
+    <header class="menu-header">
+        <a href="#" class="menu-brand">
+            <div class="menu-logo">
+                <i class="fas fa-pipe"></i>
+            </div>
+            <div class="menu-brand-text">
+                <h1 class="menu-brand-title">LosPrimosPrieto</h1>
+                <p class="menu-brand-subtitle">Servicios Profesionales</p>
+            </div>
+        </a>
+
+        <div class="menu-user-section">
+            <div class="menu-user-info">
+                <p class="menu-user-name" id="userName">Usuario</p>
+                <p class="menu-user-role" id="userRole">Rol</p>
+            </div>
+
+            <!-- Toggle tema (switch) -->
+            <button id="themeToggle" class="menu-logout-btn theme-switch" aria-label="Cambiar tema" title="Cambiar tema claro/oscuro">
+                <i id="themeIcon" class="fas fa-moon" aria-hidden="true"></i>
+                <span id="themeLabel">Oscuro</span>
+            </button>
+
+            <button class="menu-logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Salir
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="menu-container">
+        <div class="menu-welcome">
+            <h1>Bienvenido al Sistema</h1>
+            <p>Selecciona una opción para comenzar</p>
+        </div>
+
+        <!-- Menu Cards Grid -->
+        <div class="menu-grid">
+            <!-- Dashboard -->
+            <div class="menu-card" onclick="navigateTo('dashboard')">
+                <div class="menu-card-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="menu-card-title">Dashboard</h3>
+                <p class="menu-card-description">Ver estadísticas y reportes</p>
+                <div class="menu-card-arrow">→</div>
+            </div>
+
+            <!-- Clientes -->
+            <div class="menu-card" onclick="navigateTo('clientes')">
+                <div class="menu-card-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 class="menu-card-title">Clientes</h3>
+                <p class="menu-card-description">Gestiona tus clientes</p>
+                <div class="menu-card-arrow">→</div>
+            </div>
+
+            <!-- Servicios -->
+            <div class="menu-card" onclick="navigateTo('servicios')">
+                <div class="menu-card-icon">
+                    <i class="fas fa-wrench"></i>
+                </div>
+                <h3 class="menu-card-title">Servicios</h3>
+                <p class="menu-card-description">Administra tus servicios</p>
+                <div class="menu-card-arrow">→</div>
+            </div>
+
+            <!-- Cotizaciones -->
+            <div class="menu-card" onclick="navigateTo('cotizaciones')">
+                <div class="menu-card-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3 class="menu-card-title">Cotizaciones</h3>
+                <p class="menu-card-description">Crea y gestiona cotizaciones</p>
+                <div class="menu-card-arrow">→</div>
+            </div>
+
+            <!-- Facturas -->
+            <div class="menu-card" onclick="navigateTo('facturas')">
+                <div class="menu-card-icon">
+                    <i class="fas fa-receipt"></i>
+                </div>
+                <h3 class="menu-card-title">Facturas</h3>
+                <p class="menu-card-description">Emite y controla facturas</p>
+                <div class="menu-card-arrow">→</div>
+            </div>
+        </div>
+    </main>
+
+    <script src="menu.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

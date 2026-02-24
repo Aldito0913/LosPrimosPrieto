@@ -1,0 +1,556 @@
+/* Overrides para modo claro cuando [data-theme="light"] esté presente */
+
+[data-theme="light"] body,
+[data-theme="light"] .menu-body {
+    background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%) !important;
+    color: #222222 !important;
+}
+
+[data-theme="light"] .menu-header,
+[data-theme="light"] .topbar,
+[data-theme="light"] .card-header,
+[data-theme="light"] footer {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%) !important;
+    color: #111111 !important;
+    border-color: rgba(220, 53, 69, 0.12) !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-theme="light"] .menu-brand,
+[data-theme="light"] .menu-brand-title,
+[data-theme="light"] .menu-brand-subtitle,
+[data-theme="light"] .menu-user-name,
+[data-theme="light"] .menu-user-role,
+[data-theme="light"] .clientes-title {
+    color: #111111 !important;
+}
+
+[data-theme="light"] .menu-brand-subtitle {
+    color: #666666 !important;
+}
+
+[data-theme="light"] .menu-user-role {
+    color: #888888 !important;
+}
+
+[data-theme="light"] .menu-logout-btn,
+[data-theme="light"] .btn-add-cliente,
+[data-theme="light"] .btn-save {
+    background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%) !important;
+    color: #fff !important;
+}
+
+[data-theme="light"] .menu-card {
+    background: #ffffff !important;
+    border: 1px solid rgba(220, 53, 69, 0.12) !important;
+    color: #111111 !important;
+    box-shadow: 0 6px 20px rgba(16,16,16,0.08);
+}
+
+[data-theme="light"] .menu-card-title {
+    color: #000000 !important;
+    font-weight: 700 !important;
+}
+
+[data-theme="light"] .menu-card-description {
+    color: #444444 !important;
+    font-weight: 500 !important;
+}
+
+[data-theme="light"] .menu-card-icon {
+    color: #dc3545 !important;
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.12) 0%, rgba(255, 107, 107, 0.08) 100%) !important;
+}
+
+[data-theme="light"] .menu-welcome h1 {
+    color: #000000 !important;
+    font-weight: 800 !important;
+}
+
+[data-theme="light"] .menu-welcome p {
+    color: #555555 !important;
+    font-weight: 500 !important;
+}
+
+/* Mejorar visibilidad del card en hover en modo claro */
+[data-theme="light"] .menu-card:hover {
+    background: #ffffff !important;
+    border-color: rgba(220, 53, 69, 0.3) !important;
+    box-shadow: 0 8px 28px rgba(220, 53, 69, 0.15) !important;
+}
+
+[data-theme="light"] .menu-card:hover .menu-card-title {
+    color: #dc3545 !important;
+}
+
+[data-theme="light"] .menu-card:hover .menu-card-description {
+    color: #666666 !important;
+}
+
+[data-theme="light"] .menu-card:hover .menu-card-icon {
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.2) 0%, rgba(255, 107, 107, 0.15) 100%) !important;
+}
+
+[data-theme="light"] .menu-card-arrow {
+    color: #dc3545 !important;
+}
+
+/* Inputs / cards in clientes page */
+[data-theme="light"] .form-control,
+[data-theme="light"] .form-textarea,
+[data-theme="light"] .table {
+    background: #fff !important;
+    color: #222 !important;
+    border-color: rgba(30,30,30,0.06) !important;
+}
+
+[data-theme="light"] .clientes-table-wrapper {
+    background: #ffffff !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.04) !important;
+    border: 1px solid rgba(30,30,30,0.06) !important;
+}
+
+/* Forzar fondo blanco en todos los contenedores comunes */
+[data-theme="light"] .card,
+[data-theme="light"] .card-body,
+[data-theme="light"] .card-header,
+[data-theme="light"] main,
+[data-theme="light"] header,
+[data-theme="light"] footer,
+[data-theme="light"] .menu-container,
+[data-theme="light"] .menu-grid,
+[data-theme="light"] .table-responsive,
+[data-theme="light"] .modal-content {
+    background: #ffffff !important;
+    color: #111 !important;
+    border-color: rgba(30,30,30,0.06) !important;
+    box-shadow: 0 6px 20px rgba(16,16,16,0.04) !important;
+}
+
+/* Forzar color de texto en elementos comunes */
+[data-theme="light"] p,
+[data-theme="light"] span,
+[data-theme="light"] label,
+[data-theme="light"] th,
+[data-theme="light"] td,
+[data-theme="light"] a {
+    color: #111 !important;
+}
+
+/* Asegurar que el body sea blanco puro */
+[data-theme="light"] body {
+    background-color: #ffffff !important;
+    background-image: none !important;
+}
+
+/* Contraparte: asegurar modo oscuro también aplicado globalmente */
+[data-theme="dark"] body,
+[data-theme="dark"] .menu-body {
+    background: #0a0a0a !important;
+    color: #eaeaea !important;
+}
+
+[data-theme="dark"] header,
+[data-theme="dark"] main,
+[data-theme="dark"] footer,
+[data-theme="dark"] .card,
+[data-theme="dark"] .menu-card,
+[data-theme="dark"] .clientes-table-wrapper,
+[data-theme="dark"] .modal-content {
+    background: linear-gradient(180deg, #0d0d0d 0%, #141416 100%) !important;
+    color: #eaeaea !important;
+    border-color: rgba(255,255,255,0.03) !important;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6) !important;
+}
+
+
+/* Reduce animations on light mode (optional) */
+@media (prefers-reduced-motion: no-preference) {
+    [data-theme="light"] .menu-body::before,
+    [data-theme="light"] .menu-body::after {
+        animation: none !important;
+    }
+}
+
+/* Transiciones suaves para cambio de tema */
+:root {
+    --theme-transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+}
+
+html, body, .menu-header, .menu-card, .clientes-table-wrapper, footer, .card {
+    transition: var(--theme-transition);
+}
+
+/* Botón del tema: visual más clara */
+#themeToggle {
+    border: 1px solid rgba(0,0,0,0.08);
+    background: transparent;
+    padding: 8px 10px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#themeToggle.is-light-theme {
+    background: linear-gradient(90deg, rgba(255,255,255,0.98), rgba(250,250,250,0.95));
+    border-color: rgba(0,0,0,0.06);
+    box-shadow: 0 3px 10px rgba(16,16,16,0.06);
+}
+
+#themeToggle i { font-size: 14px; }
+
+/* Switch-style visual for theme button */
+.theme-switch {
+    position: relative;
+    padding: 8px 12px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(100, 100, 100, 0.15) 0%, rgba(80, 80, 80, 0.1) 100%);
+    border: 1.5px solid rgba(100, 200, 255, 0.25);
+    transition: all 220ms ease;
+    box-shadow: 0 0 12px rgba(100, 200, 255, 0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.theme-switch:hover {
+    background: linear-gradient(135deg, rgba(120, 120, 120, 0.2) 0%, rgba(100, 100, 100, 0.15) 100%);
+    border-color: rgba(100, 200, 255, 0.4);
+    box-shadow: 0 0 16px rgba(100, 200, 255, 0.15), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.theme-switch::after {
+    content: '';
+    width: 36px;
+    height: 20px;
+    background: linear-gradient(90deg, rgba(50, 50, 50, 0.8) 0%, rgba(60, 60, 60, 0.7) 100%);
+    border-radius: 999px;
+    display: inline-block;
+    position: relative;
+    margin-left: 6px;
+    transition: all 220ms ease;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+    border: 1px solid rgba(100, 150, 200, 0.2);
+}
+
+.theme-switch::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    background: #4a9eff;
+    border-radius: 50%;
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: all 220ms cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 8px rgba(74, 158, 255, 0.6), 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.theme-switch.is-light-theme::after {
+    background: linear-gradient(90deg, rgba(248, 248, 248, 0.9) 0%, rgba(240, 240, 240, 0.85) 100%);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+    border-color: rgba(220, 53, 69, 0.2);
+}
+
+.theme-switch.is-light-theme::before {
+    background: #ffd700;
+    right: 24px;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.7), 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.theme-switch i { 
+    color: #4a9eff;
+    font-size: 15px;
+    transition: all 220ms ease;
+    text-shadow: 0 0 8px rgba(74, 158, 255, 0.5);
+}
+
+.theme-switch.is-light-theme i { 
+    color: #ff9800;
+    text-shadow: 0 0 8px rgba(255, 152, 0, 0.4);
+}
+
+/* ====== LOGIN LIGHT MODE ====== */
+
+/* Background del login en modo claro */
+[data-theme="light"] .login-body {
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8f4f8 25%, #f0f0f0 50%, #e3f2fd 75%, #f5f5f5 100%) !important;
+    background-size: 400% 400%;
+}
+
+[data-theme="light"] .login-body::before {
+    background: radial-gradient(circle at 20% 50%, rgba(220, 53, 69, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(100, 149, 237, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(100, 100, 100, 0.02) 0%, transparent 40%) !important;
+}
+
+[data-theme="light"] .login-body::after {
+    background: radial-gradient(circle at 60% 40%, rgba(255, 100, 100, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 30% 70%, rgba(150, 150, 200, 0.02) 0%, transparent 45%) !important;
+}
+
+/* Tarjeta de login */
+[data-theme="light"] .login-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.96) 100%) !important;
+    border: 1px solid rgba(220, 53, 69, 0.15) !important;
+    box-shadow: 0 20px 60px rgba(220, 53, 69, 0.08), 
+                0 0 1px rgba(220, 53, 69, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Logo */
+[data-theme="light"] .logo-circle {
+    background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%) !important;
+    box-shadow: 0 12px 28px rgba(220, 53, 69, 0.25), 
+                inset -1px -1px 2px rgba(0, 0, 0, 0.15) !important;
+    color: #fff !important;
+}
+
+[data-theme="light"] .logo-circle:hover {
+    box-shadow: 0 16px 36px rgba(220, 53, 69, 0.35), 
+                inset -1px -1px 2px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Títulos */
+[data-theme="light"] .login-title {
+    color: #1a1a1a !important;
+}
+
+[data-theme="light"] .login-subtitle {
+    color: #666666 !important;
+}
+
+/* Labels */
+[data-theme="light"] .input-label {
+    color: #2a2a2a !important;
+}
+
+/* Inputs */
+[data-theme="light"] .input-control {
+    background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%) !important;
+    border: 1.5px solid rgba(220, 53, 69, 0.2) !important;
+    color: #1a1a1a !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme="light"] .input-control::placeholder {
+    color: #999999 !important;
+}
+
+[data-theme="light"] .input-control:hover {
+    border-color: rgba(220, 53, 69, 0.35) !important;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.1) !important;
+}
+
+[data-theme="light"] .input-control:focus {
+    background: linear-gradient(135deg, #ffffff 0%, #f5f9fb 100%) !important;
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1), 
+                inset 0 0 0 1px rgba(220, 53, 69, 0.15),
+                0 4px 12px rgba(220, 53, 69, 0.12) !important;
+}
+
+[data-theme="light"] .input-icon {
+    color: #999999 !important;
+}
+
+[data-theme="light"] .input-field:has(.input-control:focus) .input-icon {
+    color: #dc3545 !important;
+}
+
+/* Checkbox */
+[data-theme="light"] .checkbox-input {
+    background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%) !important;
+    border: 1.5px solid rgba(220, 53, 69, 0.2) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme="light"] .checkbox-input:hover {
+    border-color: rgba(220, 53, 69, 0.4) !important;
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.08) !important;
+}
+
+[data-theme="light"] .checkbox-input:checked {
+    background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%) !important;
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15) !important;
+}
+
+[data-theme="light"] .checkbox-label {
+    color: #333333 !important;
+}
+
+[data-theme="light"] .checkbox-wrapper:hover .checkbox-label {
+    color: #111111 !important;
+}
+
+/* Botones */
+[data-theme="light"] .btn-primary-red {
+    background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%) !important;
+    box-shadow: 0 6px 20px rgba(220, 53, 69, 0.25) !important;
+}
+
+[data-theme="light"] .btn-primary-red:hover:not(:disabled) {
+    background: linear-gradient(135deg, #c82333 0%, #e84a3a 100%) !important;
+    box-shadow: 0 8px 28px rgba(220, 53, 69, 0.35) !important;
+}
+
+[data-theme="light"] .btn-secondary-gray {
+    background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%) !important;
+    color: #222222 !important;
+    border: 1.5px solid rgba(220, 53, 69, 0.15) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06) !important;
+}
+
+[data-theme="light"] .btn-secondary-gray:hover:not(:disabled) {
+    background: linear-gradient(135deg, #e8e8e8 0%, #e0e0e0 100%) !important;
+    color: #111111 !important;
+    border-color: rgba(220, 53, 69, 0.3) !important;
+    box-shadow: 0 6px 16px rgba(220, 53, 69, 0.12) !important;
+}
+
+/* Security Info */
+[data-theme="light"] .security-info {
+    color: #666666 !important;
+    border-color: rgba(220, 53, 69, 0.15) !important;
+}
+
+[data-theme="light"] .security-info:hover {
+    color: #444444 !important;
+}
+
+[data-theme="light"] .security-info i {
+    color: #dc3545 !important;
+}
+
+/* Footer */
+[data-theme="light"] .login-footer {
+    color: #888888 !important;
+}
+
+[data-theme="light"] .login-footer p:hover {
+    color: #666666 !important;
+}
+
+/* Theme Toggle Button in Light Mode */
+[data-theme="light"] .theme-switch {
+    background: linear-gradient(135deg, rgba(255, 200, 87, 0.25) 0%, rgba(255, 160, 40, 0.2) 100%) !important;
+    border: 1.5px solid rgba(255, 152, 0, 0.45) !important;
+    transition: all 220ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 0 18px rgba(255, 152, 0, 0.3), 
+                inset 0 1px 2px rgba(255,255,255,0.5),
+                0 4px 14px rgba(255, 152, 0, 0.12) !important;
+}
+
+[data-theme="light"] .theme-switch:hover {
+    background: linear-gradient(135deg, rgba(255, 200, 87, 0.35) 0%, rgba(255, 160, 40, 0.3) 100%) !important;
+    border-color: rgba(255, 152, 0, 0.65) !important;
+    box-shadow: 0 0 28px rgba(255, 152, 0, 0.45), 
+                inset 0 1px 2px rgba(255,255,255,0.6),
+                0 6px 18px rgba(255, 152, 0, 0.25) !important;
+}
+
+[data-theme="light"] .theme-switch::after {
+    background: linear-gradient(90deg, rgba(255, 250, 240, 0.98) 0%, rgba(250, 245, 235, 0.95) 100%) !important;
+    box-shadow: inset 0 2px 6px rgba(255, 152, 0, 0.15), 
+                0 0 12px rgba(255, 152, 0, 0.25) !important;
+    border-color: rgba(255, 152, 0, 0.3) !important;
+}
+
+[data-theme="light"] .theme-switch::before {
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%) !important;
+    right: 24px !important;
+    box-shadow: 0 0 16px rgba(255, 215, 0, 0.95), 
+                0 0 32px rgba(255, 215, 0, 0.6),
+                0 0 48px rgba(255, 215, 0, 0.3),
+                0 2px 8px rgba(255, 152, 0, 0.4) !important;
+}
+
+[data-theme="light"] .theme-switch i { 
+    color: #ff9800 !important;
+    font-size: 16px !important;
+    transition: all 240ms ease !important;
+    text-shadow: 0 0 10px rgba(255, 152, 0, 0.7), 0 0 20px rgba(255, 200, 87, 0.4) !important;
+    font-weight: 700 !important;
+}
+
+[data-theme="light"] .theme-switch span {
+    color: #ff8c00 !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    transition: color 240ms ease !important;
+    text-shadow: 0 0 6px rgba(255, 152, 0, 0.4) !important;
+}
+
+/* ====== DARK MODE THEME BUTTON IMPROVEMENTS ====== */
+
+/* Estado oscuro por defecto (sin .is-light-theme) */
+.theme-switch {
+    position: relative;
+    padding: 8px 12px !important;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(100, 100, 100, 0.2) 0%, rgba(80, 80, 80, 0.15) 100%) !important;
+    border: 1.5px solid rgba(220, 53, 69, 0.35) !important;
+    transition: all 220ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 0 16px rgba(220, 53, 69, 0.2), 
+                inset 0 1px 0 rgba(255,255,255,0.08),
+                0 4px 12px rgba(0,0,0,0.3) !important;
+}
+
+.theme-switch:hover {
+    background: linear-gradient(135deg, rgba(140, 70, 70, 0.25) 0%, rgba(120, 50, 50, 0.2) 100%) !important;
+    border-color: rgba(220, 53, 69, 0.6) !important;
+    box-shadow: 0 0 24px rgba(220, 53, 69, 0.35), 
+                inset 0 1px 0 rgba(255,255,255,0.1),
+                0 6px 16px rgba(220, 53, 69, 0.2) !important;
+}
+
+.theme-switch::after {
+    content: '' !important;
+    width: 36px !important;
+    height: 20px !important;
+    background: linear-gradient(90deg, rgba(40, 40, 40, 0.9) 0%, rgba(50, 50, 50, 0.8) 100%) !important;
+    border-radius: 999px !important;
+    display: inline-block !important;
+    position: relative !important;
+    margin-left: 6px !important;
+    transition: all 240ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.6), 0 0 8px rgba(220, 53, 69, 0.25) !important;
+    border: 1px solid rgba(220, 53, 69, 0.3) !important;
+}
+
+.theme-switch::before {
+    content: '' !important;
+    width: 16px !important;
+    height: 16px !important;
+    background: linear-gradient(135deg, #ff4444 0%, #ff6b6b 100%) !important;
+    border-radius: 50% !important;
+    position: absolute !important;
+    right: 6px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    transition: all 240ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 0 12px rgba(255, 68, 68, 0.9), 
+                0 0 24px rgba(255, 68, 68, 0.5),
+                0 2px 6px rgba(0,0,0,0.4) !important;
+}
+
+.theme-switch i { 
+    color: #ff4444 !important;
+    font-size: 16px !important;
+    transition: all 240ms ease !important;
+    text-shadow: 0 0 8px rgba(255, 68, 68, 0.8) !important;
+    font-weight: 600 !important;
+}
+
+.theme-switch span {
+    color: #ff6b6b !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    transition: color 240ms ease !important;
+}

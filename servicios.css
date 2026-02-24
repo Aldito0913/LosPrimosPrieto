@@ -1,0 +1,559 @@
+:root {
+    /* Colores principales */
+    --color-primary: #dc3545;
+    --color-primary-hover: #c82333;
+    --color-secondary: #ff6b6b;
+    --color-success: #28a745;
+    --color-danger: #dc3545;
+    --color-warning: #ffc107;
+    --color-info: #17a2b8;
+    
+    /* Modo oscuro (por defecto) */
+    --bg-body: #0a0a0a;
+    --bg-surface: #1a1a1a;
+    --bg-card: linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(40, 40, 40, 0.9) 100%);
+    --text-primary: #eaeaea;
+    --text-secondary: #b0b0b0;
+    --text-muted: #808080;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Modo claro */
+[data-theme="light"] {
+    --bg-body: #f5f5f5;
+    --bg-surface: #ffffff;
+    --bg-card: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.96) 100%);
+    --text-primary: #1a1a1a;
+    --text-secondary: #555555;
+    --text-muted: #999999;
+    --border-color: rgba(0, 0, 0, 0.08);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* ====== Body ====== */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 280ms ease, color 280ms ease;
+}
+
+/* ====== Topbar ====== */
+.topbar {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    box-shadow: var(--shadow-md);
+    padding: 1rem;
+    margin-bottom: 2rem;
+    transition: all 280ms ease;
+}
+
+.topbar .btn-light {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    color: var(--color-primary) !important;
+    border: none;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 10px;
+    transition: all 280ms ease;
+}
+
+.topbar .btn-light:hover {
+    background-color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(220, 53, 69, 0.25);
+}
+
+.topbar h4 {
+    color: white;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.topbar .text-white {
+    color: white !important;
+}
+
+.topbar .text-light {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Theme Switch Button in Topbar */
+.topbar .theme-switch {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    padding: 8px 12px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 240ms cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
+}
+
+.topbar .theme-switch:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.15) 100%);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 16px rgba(255, 255, 255, 0.2);
+}
+
+.topbar .theme-switch i {
+    font-size: 15px;
+    transition: all 240ms ease;
+}
+
+.topbar .theme-switch span {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ====== Botones ====== */
+.btn {
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 10px;
+    transition: all 280ms cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--color-primary-hover) 0%, #e84a3a 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1.5px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg-surface);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-success {
+    background-color: var(--color-success);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-success:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-danger:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-outline-secondary {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1.5px solid var(--border-color);
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--bg-surface);
+    border-color: var(--color-primary);
+}
+
+/* ====== Cards ====== */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+    transition: all 280ms ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+/* ====== Service Cards ====== */
+.service-card {
+    position: relative;
+    overflow: visible;
+}
+
+.service-card .service-icon {
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: white;
+    margin-bottom: 10px;
+    border-radius: 0;
+}
+
+.service-card .card-title {
+    color: var(--text-primary);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.service-card .card-text {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 15px;
+    min-height: 50px;
+}
+
+.service-details {
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+.service-details .price {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.service-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.service-features li {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.service-features li i {
+    color: var(--color-success);
+    font-size: 13px;
+}
+
+.service-card:hover .service-icon {
+    box-shadow: 0 8px 16px rgba(220, 53, 69, 0.3);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    border: none;
+    padding: 1.5rem;
+    font-weight: 700;
+}
+
+.card-body {
+    padding: 1.5rem;
+    color: var(--text-primary);
+}
+
+/* ====== Table ====== */
+.table {
+    color: var(--text-primary);
+    border-collapse: collapse;
+}
+
+.table thead th {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    font-weight: 700;
+    padding: 12px 15px;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: all 240ms ease;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(220, 53, 69, 0.08);
+    transform: scale(1.01);
+}
+
+.table td, .table th {
+    padding: 12px 15px;
+    border-color: var(--border-color);
+    vertical-align: middle;
+}
+
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* ====== Badge ====== */
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 240ms ease;
+}
+
+.badge:hover {
+    transform: scale(1.05);
+}
+
+.bg-warning {
+    background-color: var(--color-warning) !important;
+    color: #000 !important;
+}
+
+.bg-info {
+    background-color: var(--color-info) !important;
+}
+
+.bg-success {
+    background-color: var(--color-success) !important;
+}
+
+.bg-danger {
+    background-color: var(--color-danger) !important;
+}
+
+/* ====== Modal ====== */
+.modal-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    border: none;
+    padding: 1.5rem;
+}
+
+.modal-header .modal-title {
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-body {
+    padding: 1.5rem;
+    color: var(--text-primary);
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 1rem 1.5rem;
+    gap: 10px;
+}
+
+/* ====== Form Controls ====== */
+.form-label {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.form-control, .form-select {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
+    padding: 10px 15px;
+    transition: all 240ms ease;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+.input-group-text {
+    background-color: var(--bg-surface);
+    border: 1.5px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+/* ====== Alertas ====== */
+.alert {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    transition: all 240ms ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.alert-success {
+    background-color: rgba(40, 167, 69, 0.15);
+    color: var(--color-success);
+    border-left: 4px solid var(--color-success);
+}
+
+.alert-danger {
+    background-color: rgba(220, 53, 69, 0.15);
+    color: var(--color-danger);
+    border-left: 4px solid var(--color-danger);
+}
+
+.alert-warning {
+    background-color: rgba(255, 193, 7, 0.15);
+    color: #ff8800;
+    border-left: 4px solid var(--color-warning);
+}
+
+.alert i {
+    font-size: 18px;
+}
+
+/* ====== Estado Badges ====== */
+.estado-pendiente {
+    background: rgba(255, 193, 7, 0.2);
+    color: var(--color-warning);
+}
+
+.estado-en-proceso {
+    background: rgba(23, 162, 184, 0.2);
+    color: var(--color-info);
+}
+
+.estado-completado {
+    background: rgba(40, 167, 69, 0.2);
+    color: var(--color-success);
+}
+
+.estado-cancelado {
+    background: rgba(220, 53, 69, 0.2);
+    color: var(--color-danger);
+}
+
+/* ====== Animaciones ====== */
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ====== Footer ====== */
+footer {
+    background-color: var(--bg-surface) !important;
+    border-top: 1px solid var(--border-color);
+    margin-top: auto;
+    color: var(--text-secondary);
+}
+
+footer p {
+    color: var(--text-secondary);
+}
+
+/* ====== Spinner ====== */
+.spinner-border {
+    color: var(--color-primary);
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 768px) {
+    .table {
+        font-size: 13px;
+    }
+
+    .table td, .table th {
+        padding: 8px 10px;
+    }
+
+    .btn {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+
+    .modal-dialog {
+        margin: 1rem;
+    }
+
+    .topbar {
+        padding: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .topbar h4 {
+        font-size: 18px;
+    }
+
+    .service-card .service-icon {
+        height: 100px;
+        font-size: 36px;
+    }
+
+    .service-card .card-body {
+        padding: 1rem;
+    }
+
+    .service-card .card-title {
+        font-size: 16px;
+    }
+
+    .service-card .card-text {
+        font-size: 12px;
+    }
+
+    .service-details .price {
+        font-size: 18px;
+    }
+}

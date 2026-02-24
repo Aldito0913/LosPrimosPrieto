@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facturas - LosPrimosPrieto</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Pre-apply theme early to avoid flash -->
+    <script> (function(){ try{ var t=localStorage.getItem('lpp_theme'); if(t) document.documentElement.setAttribute('data-theme', t); }catch(e){} })(); </script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="facturas.css">
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+    
+    <!-- Topbar -->
+    <nav class="topbar navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <div class="d-flex align-items-center">
+                <a href="menu.html" class="btn btn-light me-3">
+                    <i class="fas fa-home"></i> 
+                    <span class="d-none d-md-inline">Home</span>
+                </a>
+                <h4 class="mb-0 text-white"><i class="fas fa-receipt"></i> Gestión de Facturas</h4>
+            </div>
+            
+            <div class="d-flex align-items-center gap-2">
+                <div class="text-end me-3">
+                    <div class="fw-bold text-white" id="userNameTop">Usuario</div>
+                    <small class="text-light" id="userRoleTop">Rol</small>
+                </div>
+
+                <button id="themeToggle" class="theme-switch" aria-label="Cambiar tema">
+                    <i id="themeIcon" class="fas fa-moon"></i>
+                    <span class="d-none d-md-inline" id="themeLabel">Oscuro</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="container-fluid mt-4 mb-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Panel de Facturas -->
+                <div class="card shadow-lg border-0 facturas-card">
+                    <div class="card-header facturas-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-0"><i class="fas fa-file-invoice-dollar"></i> Lista de Facturas</h5>
+                                <small class="text-muted">Administra todas tus facturas</small>
+                            </div>
+                            <button class="btn btn-success btn-lg" data-bs-toggle="modal" data-bs-target="#facturaModal">
+                                <i class="fas fa-plus-circle"></i> Nueva Factura
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- Filtros y búsqueda -->
+                        <div class="row mb-4">
+                            <div class="col-md-5">
+                                <div class="input-group input-group-lg">
+                                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                    <input type="text" class="form-control" id="searchFacturas" 
+                                           placeholder="Buscar factura, cliente..." onkeyup="filtrarFacturas()">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <select class="form-select form-select-lg" id="filterEstado" onchange="filtrarFacturas()">
+                                    <option value="">Todos los estados</option>
+                                    <option value="pagada">✓ Pagada</option>
+                                    <option value="pendiente">⏳ Pendiente</option>
+                                    <option value="vencida">⚠️ Vencida</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3 text-end">
+                                <button class="btn btn-outline-secondary btn-lg" onclick="resetFiltros()" title="Limpiar filtros">
+                                    <i class="fas fa-redo"></i> Limpiar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tabla de Facturas -->
+                        <div class="table-responsive facturas-table-container">
+                            <table class="table table-hover facturas-table">
+                                <thead>
+                                    <tr>
+                                        <th><i class="fas fa-hashtag"></i> N° Factura</th>
+                                        <th><i class="fas fa-user"></i> Cliente</th>
+                                        <th><i class="fas fa-dollar-sign"></i> Monto</th>
+                                        <th><i class="fas fa-calendar"></i> Fecha</th>
+                                        <th><i class="fas fa-hourglass"></i> Vencimiento</th>
+                                        <th><i class="fas fa-badge"></i> Estado</th>
+                                        <th><i class="fas fa-cogs"></i> Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="facturasTable">
+                                    <tr>
+                                        <td colspan="7" class="text-center py-5">
+                                            <span class="spinner-border spinner-border-sm"></span> Cargando facturas...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <button class="btn btn-success btn-lg w-100" onclick="exportarFacturas()">
+                                    <i class="fas fa-file-excel"></i> Exportar a CSV
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <button class="btn btn-info btn-lg w-100" onclick="mostrarEstadisticas()">
+                                    <i class="fas fa-chart-bar"></i> Ver Estadísticas
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Vista Previa -->
+            <div class="col-lg-4">
+                <div id="previewPanel" class="preview-panel">
+                    <div class="alert alert-info text-center">
+                        <i class="fas fa-eye"></i> Selecciona una factura para ver vista previa
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3 mt-4">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 LosPrimosPrieto - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <!-- Modal: Nueva/Editar Factura -->
+    <div class="modal fade" id="facturaModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="facturaModalTitle">
+                        <i class="fas fa-file-invoice"></i> Nueva Factura
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="facturaForm">
+                        <input type="hidden" id="facturaId">
+                        
+                        <!-- Datos del Cliente -->
+                        <div class="form-section mb-4">
+                            <h6 class="section-title"><i class="fas fa-user-circle"></i> Datos del Cliente</h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Cliente Nombre *</label>
+                                    <input type="text" class="form-control form-control-lg" id="cliente" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Teléfono</label>
+                                    <input type="tel" class="form-control form-control-lg" id="telefono">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Datos de la Factura -->
+                        <div class="form-section mb-4">
+                            <h6 class="section-title"><i class="fas fa-file-alt"></i> Datos de la Factura</h6>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Descripción del Servicio *</label>
+                                <textarea class="form-control form-control-lg" id="descripcion" rows="2" required 
+                                          placeholder="Ej: Desatasco de tubería - 02/24/2026"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Datos Financieros -->
+                        <div class="form-section mb-4">
+                            <h6 class="section-title"><i class="fas fa-dollar-sign"></i> Datos Financieros</h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Subtotal ($) *</label>
+                                    <input type="number" class="form-control form-control-lg" id="subtotal" step="0.01" required 
+                                           onchange="calcularTotal()" placeholder="0.00">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">IVA (%)</label>
+                                    <input type="number" class="form-control form-control-lg" id="iva" value="13" min="0" max="100" 
+                                           onchange="calcularTotal()">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Total ($) <span class="badge bg-success">Automático</span></label>
+                                    <input type="number" class="form-control form-control-lg bg-light" id="total" step="0.01" readonly 
+                                           style="font-weight: bold; font-size: 1.1em;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fechas -->
+                        <div class="form-section mb-4">
+                            <h6 class="section-title"><i class="fas fa-calendar-alt"></i> Fechas</h6>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Fecha Factura *</label>
+                                    <input type="date" class="form-control form-control-lg" id="fecha" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Fecha Vencimiento *</label>
+                                    <input type="date" class="form-control form-control-lg" id="vencimiento" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Estado y Notas -->
+                        <div class="form-section mb-4">
+                            <h6 class="section-title"><i class="fas fa-info-circle"></i> Información Adicional</h6>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Estado de Pago</label>
+                                <select class="form-select form-select-lg" id="estado">
+                                    <option value="pendiente">⏳ Pendiente de Pago</option>
+                                    <option value="pagada">✓ Pagada</option>
+                                    <option value="vencida">⚠️ Vencida</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Notas</label>
+                                <textarea class="form-control" id="notas" rows="2" 
+                                          placeholder="Condiciones de pago, instrucciones, etc..."></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary btn-lg" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button type="button" class="btn btn-success btn-lg" onclick="guardarFactura()">
+                        <i class="fas fa-check"></i> Guardar Factura
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Theme JS -->
+    <script src="theme.js"></script>
+    
+    <!-- Facturas JS -->
+    <script src="facturas.js"></script>
+    
+    <!-- Actualizar estado del tema -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            function updateThemeButton() {
+                var currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+                var icon = document.querySelector('#themeIcon');
+                var label = document.querySelector('#themeLabel');
+                var button = document.querySelector('#themeToggle');
+                
+                if(icon && label && button) {
+                    if(currentTheme === 'light') {
+                        icon.className = 'fas fa-sun';
+                        label.textContent = 'Claro';
+                        button.classList.add('is-light-theme');
+                    } else {
+                        icon.className = 'fas fa-moon';
+                        label.textContent = 'Oscuro';
+                        button.classList.remove('is-light-theme');
+                    }
+                }
+            }
+            
+            updateThemeButton();
+            
+            var observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if(mutation.attributeName === 'data-theme') {
+                        updateThemeButton();
+                    }
+                });
+            });
+            
+            observer.observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ['data-theme']
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios - LosPrimosPrieto</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Pre-apply theme early to avoid flash -->
+    <script> (function(){ try{ var t=localStorage.getItem('lpp_theme'); if(t) document.documentElement.setAttribute('data-theme', t); }catch(e){} })(); </script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="servicios.css">
+    <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+    
+    <!-- Topbar - Con botón de Home -->
+    <nav class="topbar navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <div class="d-flex align-items-center">
+                <!-- Botón de Home -->
+                <a href="menu.html" class="btn btn-light me-3">
+                    <i class="fas fa-home"></i> 
+                    <span class="d-none d-md-inline">Home</span>
+                </a>
+                
+                <h4 class="mb-0 text-white"><i class="fas fa-wrench"></i> Gestión de Servicios</h4>
+            </div>
+            
+                <div class="d-flex align-items-center gap-2">
+                    <div class="text-end me-3">
+                        <div class="fw-bold text-white" id="userNameTop">Usuario</div>
+                        <small class="text-light" id="userRoleTop">Rol</small>
+                    </div>
+
+                    <!-- Toggle tema claro/oscuro -->
+                    <button id="themeToggle" class="theme-switch" aria-label="Cambiar tema" title="Cambiar tema claro/oscuro">
+                        <i id="themeIcon" class="fas fa-moon"></i>
+                        <span class="d-none d-md-inline" id="themeLabel">Oscuro</span>
+                    </button>
+                </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="container-fluid mt-4">
+        <!-- Sección: Catálogo de Servicios -->
+        <div class="row mb-5">
+            <div class="col-md-12">
+                <h3 class="mb-4" style="font-weight: 700;"><i class="fas fa-list"></i> Catálogo de Servicios</h3>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-pipe"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Desatasco de Tuberías</h5>
+                        <p class="card-text">Desobstrucción completa de tuberías dañadas o bloqueadas</p>
+                        <div class="service-details">
+                            <div class="price">$45.00 - $75.00</div>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Diagnóstico gratuito</li>
+                                <li><i class="fas fa-check"></i> Equipos profesionales</li>
+                                <li><i class="fas fa-check"></i> Garantía 30 días</li>
+                                <li><i class="fas fa-check"></i> Disponible 24/7</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Limpieza de Tuberías</h5>
+                        <p class="card-text">Limpieza profunda y mantenimiento preventivo de sistemas</p>
+                        <div class="service-details">
+                            <div class="price">$50.00 - $100.00</div>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Químicos especiales</li>
+                                <li><i class="fas fa-check"></i> Inspección completa</li>
+                                <li><i class="fas fa-check"></i> Trabajo garantizado</li>
+                                <li><i class="fas fa-check"></i> Sin daños</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Limpieza Alcantarillado</h5>
+                        <p class="card-text">Limpieza especializada de sistemas de alcantarillado</p>
+                        <div class="service-details">
+                            <div class="price">$60.00 - $120.00</div>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Equipos hidráulicos</li>
+                                <li><i class="fas fa-check"></i> Personal certificado</li>
+                                <li><i class="fas fa-check"></i> Presupuesto sin compromiso</li>
+                                <li><i class="fas fa-check"></i> Pago flexible</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-5" style="border-color: rgba(255,255,255,0.1);">
+
+        <!-- Sección: Gestión de Servicios -->
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="mb-4" style="font-weight: 700;"><i class="fas fa-tasks"></i> Gestión de Órdenes de Servicio</h3>
+            </div>
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fas fa-list"></i> Catálogo de Servicios</h5>
+                        <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#servicioModal">
+                            <i class="fas fa-plus"></i> Nuevo Servicio
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <!-- Filtros y búsqueda -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                    <input type="text" class="form-control" id="searchServicios" 
+                                           placeholder="Buscar servicio..." onkeyup="filtrarServicios()">
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-outline-secondary w-100" onclick="resetFiltros()">
+                                    <i class="fas fa-sync"></i> Limpiar
+                                </button>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <button class="btn btn-success" onclick="exportarServicios()">
+                                    <i class="fas fa-file-excel"></i> Exportar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tabla de Servicios -->
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre del Servicio</th>
+                                        <th>Precio</th>
+                                        <th>Descripción</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="serviciosTable">
+                                    <tr>
+                                        <td colspan="5" class="text-center">
+                                            <span class="spinner-border spinner-border-sm"></span> Cargando...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3 mt-4">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 LosPrimosPrieto - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <!-- Modal: Nuevo/Editar Servicio -->
+    <div class="modal fade" id="servicioModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="servicioModalTitle">
+                        <i class="fas fa-plus"></i> Nuevo Servicio
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="servicioForm">
+                        <input type="hidden" id="servicioId">
+                        
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-tools"></i> Nombre del Servicio *</label>
+                            <input type="text" class="form-control" id="nombre" required placeholder="Ej: Desatasco de Tuberías">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-dollar-sign"></i> Precio ($) *</label>
+                            <input type="number" class="form-control" id="precio" step="0.01" required placeholder="45.00">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label"><i class="fas fa-align-left"></i> Descripción *</label>
+                            <textarea class="form-control" id="descripcion" rows="4" required 
+                                      placeholder="Describe el servicio que ofreces..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="guardarServicio()">
+                        <i class="fas fa-save"></i> Guardar Servicio
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Theme JS (compartido) -->
+    <script src="theme.js"></script>
+    
+    <!-- Servicios JS -->
+    <script src="servicios.js"></script>
+    
+    <!-- Actualizar estado del tema en topbar -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            // Función para actualizar el estado del botón 
+            function updateThemeButton() {
+                var currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+                var icon = document.querySelector('#themeIcon');
+                var label = document.querySelector('#themeLabel');
+                var button = document.querySelector('#themeToggle');
+                
+                if(icon && label && button) {
+                    if(currentTheme === 'light') {
+                        icon.className = 'fas fa-sun';
+                        label.textContent = 'Claro';
+                        button.classList.add('is-light-theme');
+                    } else {
+                        icon.className = 'fas fa-moon';
+                        label.textContent = 'Oscuro';
+                        button.classList.remove('is-light-theme');
+                    }
+                }
+            }
+            
+            // Actualizar al cargar
+            updateThemeButton();
+            
+            // Observar cambios de tema
+            var observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if(mutation.attributeName === 'data-theme') {
+                        updateThemeButton();
+                    }
+                });
+            });
+            
+            observer.observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ['data-theme']
+            });
+        });
+    </script>
+</body>
+</html>

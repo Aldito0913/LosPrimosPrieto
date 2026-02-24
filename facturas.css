@@ -1,0 +1,784 @@
+:root {
+    --primary-color: #28a745;
+    --primary-dark: #1e7e34;
+    --secondary-color: #007bff;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #17a2b8;
+    
+    --bg-body: #f8f9fa;
+    --bg-card: #ffffff;
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --text-muted: #999999;
+    --border-color: #dee2e6;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] {
+    --bg-body: #0a0a0a;
+    --bg-card: #1a1a1a;
+    --text-primary: #e0e0e0;
+    --text-secondary: #b0b0b0;
+    --text-muted: #808080;
+    --border-color: #333333;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 300ms ease, color 300ms ease;
+}
+
+.topbar {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    box-shadow: var(--shadow-md);
+    padding: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 3px solid #1e7e34;
+}
+
+.topbar .btn-light {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    color: #28a745 !important;
+    border: none;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: all 280ms ease;
+}
+
+.topbar .btn-light:hover {
+    background-color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(40, 167, 69, 0.25);
+}
+
+.topbar h4 {
+    color: white;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.topbar .text-white {
+    color: white !important;
+}
+
+.topbar .text-light {
+    color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.topbar .theme-switch {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 14px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 0 16px rgba(255, 255, 255, 0.2);
+}
+
+.topbar .theme-switch i {
+    font-size: 15px;
+    transition: all 240ms ease;
+}
+
+/* CARD STYLES */
+.facturas-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 20px;
+    transition: all 300ms ease;
+}
+
+.facturas-card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.facturas-header {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+    padding: 25px;
+    color: white;
+}
+
+.facturas-header h5 {
+    font-weight: 700;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.facturas-header small {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 400;
+}
+
+/* TABLE STYLES */
+.facturas-table-container {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.facturas-table {
+    color: var(--text-primary);
+    border-collapse: collapse;
+    margin-bottom: 0;
+}
+
+.facturas-table thead th {
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.1) 0%, rgba(32, 201, 151, 0.05) 100%);
+    color: var(--text-primary);
+    border-bottom: 2px solid var(--border-color);
+    font-weight: 700;
+    padding: 15px;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.facturas-table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: all 200ms ease;
+    cursor: pointer;
+}
+
+.facturas-table tbody tr:hover {
+    background-color: rgba(40, 167, 69, 0.05);
+}
+
+.facturas-table tbody td {
+    padding: 15px;
+    vertical-align: middle;
+    border-color: var(--border-color);
+}
+
+.facturas-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+/* BUTTON STYLES */
+.btn {
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: all 280ms cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-lg {
+    padding: 12px 24px;
+    font-size: 1rem;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    box-shadow: var(--shadow-md);
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #218838 0%, #1aa179 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-info {
+    background: #17a2b8;
+    color: white;
+}
+
+.btn-info:hover {
+    background: #138496;
+    transform: translateY(-2px);
+}
+
+.btn-outline-secondary {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+}
+
+.btn-outline-secondary:hover {
+    background-color: rgba(40, 167, 69, 0.1);
+    border-color: #28a745;
+}
+
+.btn-secondary {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: rgba(40, 167, 69, 0.1);
+    border-color: #28a745;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: #007bff;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0056b3;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+/* FORM STYLES */
+.form-section {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.form-section:last-child {
+    border-bottom: none;
+}
+
+.section-title {
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title i {
+    color: #28a745;
+    font-size: 1.15rem;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.form-control, .form-select {
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 15px;
+    transition: all 200ms ease;
+    font-size: 1rem;
+}
+
+.form-control-lg, .form-select-lg {
+    padding: 12px 15px;
+    font-size: 1.05rem;
+    border-radius: 8px;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    border-color: #28a745;
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+.input-group-text {
+    background-color: var(--bg-body);
+    border: 1.5px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+/* MODAL STYLES */
+.modal-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+    padding: 20px 25px;
+    border-radius: 12px 12px 0 0;
+}
+
+.modal-header .modal-title {
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.25rem;
+}
+
+.modal-body {
+    padding: 25px;
+    color: var(--text-primary);
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 15px 25px;
+    gap: 10px;
+    background: var(--bg-body);
+    border-radius: 0 0 12px 12px;
+}
+
+.btn-close-white {
+    filter: brightness(0) invert(1);
+}
+
+/* BADGE STYLES */
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 240ms ease;
+}
+
+.estado-pagada {
+    background: rgba(40, 167, 69, 0.25);
+    color: #28a745;
+    border: 1px solid #28a745;
+}
+
+.estado-pendiente {
+    background: rgba(255, 193, 7, 0.25);
+    color: #ff8800;
+    border: 1px solid #ff8800;
+}
+
+.estado-vencida {
+    background: rgba(220, 53, 69, 0.25);
+    color: #dc3545;
+    border: 1px solid #dc3545;
+}
+
+.bg-success {
+    background-color: #28a745 !important;
+    color: white !important;
+}
+
+.bg-info {
+    background-color: #17a2b8 !important;
+    color: white !important;
+}
+
+/* ALERT STYLES */
+.alert {
+    border: none;
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    transition: all 240ms ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.alert-success {
+    background-color: rgba(40, 167, 69, 0.15);
+    color: #28a745;
+    border-left: 4px solid #28a745;
+}
+
+.alert-danger {
+    background-color: rgba(220, 53, 69, 0.15);
+    color: #dc3545;
+    border-left: 4px solid #dc3545;
+}
+
+.alert-warning {
+    background-color: rgba(255, 193, 7, 0.15);
+    color: #ff8800;
+    border-left: 4px solid #ff8800;
+}
+
+.alert-info {
+    background-color: rgba(23, 162, 184, 0.15);
+    color: #17a2b8;
+    border-left: 4px solid #17a2b8;
+}
+
+.alert i {
+    font-size: 18px;
+}
+
+/* PREVIEW PANEL */
+.preview-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.factura-preview {
+    background: white;
+    padding: 30px;
+    border: 2px solid #28a745;
+    border-radius: 10px;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+.factura-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 3px solid #28a745;
+    padding-bottom: 20px;
+}
+
+.factura-company {
+    text-align: left;
+}
+
+.factura-company h1 {
+    margin: 0;
+    color: #28a745;
+    font-size: 1.8em;
+}
+
+.factura-company p {
+    margin: 5px 0;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.factura-number {
+    text-align: right;
+}
+
+.factura-number h3 {
+    margin: 0;
+    color: #28a745;
+    font-size: 1.5em;
+}
+
+.factura-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.factura-info-box h4 {
+    margin: 0 0 10px 0;
+    color: #28a745;
+    font-size: 0.95em;
+    font-weight: bold;
+}
+
+.factura-info-box p {
+    margin: 5px 0;
+    font-size: 0.9em;
+}
+
+.factura-items {
+    margin-bottom: 30px;
+}
+
+.factura-items table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.factura-items thead {
+    background: #28a745;
+    color: white;
+}
+
+.factura-items th {
+    padding: 12px;
+    text-align: left;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.factura-items td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9em;
+}
+
+.factura-items tbody tr:hover {
+    background: #f9f9f9;
+}
+
+.factura-totales {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 30px;
+}
+
+.factura-totales-box {
+    width: 300px;
+    border: 2px solid #28a745;
+    border-radius: 8px;
+    padding: 20px;
+    background: #f9fff9;
+}
+
+.factura-totales-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+}
+
+.factura-totales-row.total {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #28a745;
+    border-top: 2px solid #28a745;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.factura-estado {
+    text-align: center;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+.factura-estado.pagada {
+    background: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+    border: 2px solid #28a745;
+}
+
+.factura-estado.pendiente {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ff8800;
+    border: 2px solid #ff8800;
+}
+
+.factura-estado.vencida {
+    background: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+    border: 2px solid #dc3545;
+}
+
+.factura-footer {
+    text-align: center;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    font-size: 0.85em;
+    color: #999;
+}
+
+.preview-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.preview-buttons button {
+    flex: 1;
+    padding: 8px;
+    font-size: 0.9em;
+}
+
+/* ANIMATIONS */
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--bg-body) !important;
+    border-top: 1px solid var(--border-color);
+    margin-top: 40px;
+    color: var(--text-secondary);
+}
+
+footer p {
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.spinner-border {
+    color: #28a745;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .preview-panel {
+        position: relative;
+        top: 0;
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .facturas-header {
+        padding: 15px;
+    }
+
+    .facturas-header .d-flex {
+        flex-direction: column;
+        gap: 15px;
+        text-align: left;
+    }
+
+    .facturas-header h5 {
+        font-size: 1.2rem;
+    }
+
+    .facturas-table {
+        font-size: 12px;
+    }
+
+    .facturas-table thead th,
+    .facturas-table tbody td {
+        padding: 10px;
+    }
+
+    .btn {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+
+    .btn-lg {
+        padding: 10px 20px;
+        font-size: 0.95rem;
+    }
+
+    .row > div {
+        flex-basis: 100%;
+    }
+
+    .factura-preview {
+        font-size: 0.9em;
+        padding: 20px;
+    }
+
+    .factura-info {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .container-fluid {
+        padding: 10px;
+    }
+
+    .facturas-header {
+        padding: 12px;
+    }
+
+    .facturas-header h5 {
+        font-size: 1.1rem;
+    }
+
+    .facturas-table {
+        font-size: 11px;
+    }
+
+    .facturas-table thead th,
+    .facturas-table tbody td {
+        padding: 8px;
+    }
+
+    .btn {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+
+    .modal-dialog {
+        margin: 0.5rem;
+    }
+
+    .form-section {
+        margin-bottom: 15px;
+    }
+
+    .section-title {
+        font-size: 0.95rem;
+    }
+
+    .factura-preview {
+        font-size: 0.85em;
+        padding: 15px;
+    }
+
+    .factura-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .factura-number {
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .factura-company {
+        text-align: center;
+    }
+
+}

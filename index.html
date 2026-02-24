@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LosPrimosPrieto - Acceso</title>
+    
+    <!-- Pre-apply theme early to avoid flash -->
+    <script> (function(){ try{ var t=localStorage.getItem('lpp_theme'); if(t) document.documentElement.setAttribute('data-theme', t); }catch(e){} })(); </script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Estilos personalizados -->
+    <style>
+:root {
+    /* Colores para Login - Rojo y Grises */
+    --color-red-primary: #dc3545;
+    --color-red-hover: #c82333;
+    --color-gray-light: #f8f9fa;
+    --color-gray-medium: #e9ecef;
+    --color-gray-dark: #6c757d;
+    --border-radius: 12px;
+}
+
+/* ====== Body & General ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #1a1a1a;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* ====== LOGIN PAGE STYLES ====== */
+.login-body {
+    background: linear-gradient(-45deg, #0a0a0a, #1a1a1a, #2d2d2d, #1a1a1a);
+    background-size: 400% 400%;
+    animation: gradientShift 18s ease infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(128, 128, 128, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(64, 64, 64, 0.05) 0%, transparent 40%);
+    animation: floatShift 22s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.login-body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 60% 40%, rgba(255, 255, 255, 0.02) 0%, transparent 50%),
+        radial-gradient(circle at 30% 70%, rgba(96, 96, 96, 0.06) 0%, transparent 45%);
+    animation: floatShift2 28s ease-in-out infinite reverse;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes floatShift {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    25% {
+        transform: translate(30px, -20px) scale(1.1);
+    }
+    50% {
+        transform: translate(-40px, 30px) scale(0.9);
+    }
+    75% {
+        transform: translate(20px, 40px) scale(1.05);
+    }
+}
+
+@keyframes floatShift2 {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    25% {
+        transform: translate(-25px, 25px) scale(1.08);
+    }
+    50% {
+        transform: translate(35px, -30px) scale(0.95);
+    }
+    75% {
+        transform: translate(-30px, -20px) scale(1.02);
+    }
+}
+
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 420px;
+    gap: 24px;
+    position: relative;
+    z-index: 10;
+}
+
+.login-card {
+    background: linear-gradient(135deg, rgba(20, 20, 20, 0.85) 0%, rgba(35, 35, 35, 0.85) 100%);
+    border: 1px solid rgba(80, 80, 80, 0.3);
+    border-radius: 24px;
+    padding: 52px 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    width: 100%;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    position: relative;
+}
+
+/* Logo y Header */
+.login-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo-circle {
+    width: 88px;
+    height: 88px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px;
+    color: white;
+    margin: 0 auto 24px;
+    box-shadow: 0 12px 28px rgba(220, 53, 69, 0.3), inset -1px -1px 2px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.logo-circle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 16px 36px rgba(220, 53, 69, 0.4), inset -1px -1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.login-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+}
+
+.login-subtitle {
+    font-size: 14px;
+    color: #a8a8a8;
+    margin: 0;
+    font-weight: 400;
+}
+
+/* Formulario */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.input-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #e5e5e5;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    transition: color 0.3s ease;
+}
+
+.input-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    color: #8e8e93;
+    font-size: 17px;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.input-control {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    border: 1.5px solid #3a3a3a;
+    border-radius: 14px;
+    font-size: 15px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: linear-gradient(135deg, #1a1a1a 0%, #252525 100%);
+    color: #f0f0f0;
+    letter-spacing: 0.3px;
+}
+
+.input-control::placeholder {
+    color: #6c6c6c;
+    opacity: 1;
+}
+
+.input-control:hover {
+    border-color: #505050;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.input-control:focus {
+    outline: none;
+    background: linear-gradient(135deg, #252525 0%, #2d2d2d 100%);
+    border-color: #dc3545;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15), inset 0 0 0 1px rgba(220, 53, 69, 0.08);
+}
+
+.input-control:focus ~ .input-icon {
+    color: #dc3545;
+    transform: scale(1.15);
+}
+
+.input-field:has(.input-control:focus) .input-icon {
+    color: #dc3545;
+    transform: scale(1.15);
+}
+
+.input-control:focus + .input-icon {
+    color: #dc3545;
+    transform: scale(1.15);
+}
+
+/* Checkbox */
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    transition: all 0.2s ease;
+}
+
+.checkbox-wrapper:hover {
+    opacity: 0.85;
+}
+
+.checkbox-input {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #dc3545;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: linear-gradient(135deg, #1a1a1a 0%, #252525 100%);
+    border: 1.5px solid #3a3a3a;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.checkbox-input:hover {
+    border-color: #505050;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.checkbox-input:checked {
+    background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%);
+    border-color: #dc3545;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15);
+}
+
+.checkbox-input:checked::before {
+    content: '✓';
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.checkbox-label {
+    font-size: 14px;
+    color: #d0d0d0;
+    cursor: pointer;
+    user-select: none;
+    margin: 0;
+    transition: color 0.3s ease;
+    font-weight: 500;
+}
+
+.checkbox-wrapper:hover .checkbox-label {
+    color: #e5e5e5;
+}
+
+.checkbox-label:hover {
+    color: var(--color-text-dark);
+}
+
+/* Botones */
+.btn {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: 0.4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary-red {
+    background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%);
+    color: white;
+    box-shadow: 0 6px 20px rgba(220, 53, 69, 0.25);
+}
+
+.btn-primary-red:hover:not(:disabled) {
+    background: linear-gradient(135deg, #c82333 0%, #e84a3a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(220, 53, 69, 0.35);
+}
+
+.btn-primary-red:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 3px 12px rgba(220, 53, 69, 0.2);
+}
+
+.btn-primary-red:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-secondary-gray {
+    background: linear-gradient(135deg, #2d2d2d 0%, #3a3a3a 100%);
+    color: #e5e5e5;
+    border: 1.5px solid #505050;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary-gray:hover:not(:disabled) {
+    background: linear-gradient(135deg, #3a3a3a 0%, #4a4a4a 100%);
+    color: #ffffff;
+    border-color: #6c6c6c;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.btn-secondary-gray:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-secondary-gray:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.mt-2 {
+    margin-top: 12px;
+}
+
+/* Security Info */
+.security-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #8a8a8a;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(128, 128, 128, 0.2);
+    transition: color 0.3s ease;
+}
+
+.security-info:hover {
+    color: #a8a8a8;
+}
+
+.security-info i {
+    color: #dc3545;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.security-info:hover i {
+    transform: scale(1.1);
+}
+
+/* Footer */
+.login-footer {
+    font-size: 11px;
+    color: #747474;
+    text-align: center;
+    margin-top: 16px;
+    position: relative;
+    z-index: 10;
+    font-weight: 500;
+}
+
+.login-footer p {
+    margin: 0;
+    transition: color 0.3s ease;
+}
+
+.login-footer p:hover {
+    color: #8a8a8a;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .login-card {
+        padding: 32px 20px;
+    }
+
+    .login-header {
+        margin-bottom: 32px;
+    }
+
+    .login-title {
+        font-size: 24px;
+    }
+
+    .logo-circle {
+        width: 70px;
+        height: 70px;
+        font-size: 34px;
+    }
+}
+
+/* Page transitions */
+.login-body {
+    transition: opacity 420ms cubic-bezier(0.2,0,0.2,1), transform 420ms cubic-bezier(0.2,0,0.2,1);
+}
+
+.login-body:not(.page-loaded) {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+.login-body.page-loaded {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.login-body.page-leaving {
+    opacity: 0;
+    transform: translateY(-10px);
+    filter: blur(0.2px);
+}
+
+.page-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 420ms ease, transform 420ms ease;
+    transform: translateY(6px) scale(1.01);
+    background: radial-gradient(circle at 50% 30%, rgba(255,255,255,0.02), transparent 30%), rgba(0,0,0,0.45);
+}
+
+.page-overlay.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+    </style>
+    <link rel="stylesheet" href="theme.css">
+    <noscript>
+        <style>
+            body { opacity: 1 !important; transform: none !important; }
+            .page-overlay { display: none !important; }
+        </style>
+    </noscript>
+</head>
+<body class="login-body">
+    
+    <!-- Contenido Principal -->
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Logo y título -->
+            <div class="login-header">
+                <div class="logo-circle">
+                    <i class="fas fa-pipe"></i>
+                </div>
+                <h1 class="login-title">LosPrimosPrieto</h1>
+                <p class="login-subtitle">Servicios de Desatascos y Limpieza</p>
+            </div>
+
+            <!-- Formulario de Login -->
+            <form id="login-form" class="login-form">
+                <!-- Campos de entrada -->
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <label class="input-label">Usuario</label>
+                        <div class="input-field">
+                            <i class="fas fa-user input-icon"></i>
+                            <input 
+                                type="text" 
+                                id="username" 
+                                class="input-control" 
+                                placeholder="admin"
+                                value="admin"
+                                autocomplete="username"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <label class="input-label">Contraseña</label>
+                        <div class="input-field">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                class="input-control" 
+                                placeholder="••••••••"
+                                value="admin123"
+                                autocomplete="current-password"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checkbox recordar -->
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="remember-me" class="checkbox-input">
+                    <label for="remember-me" class="checkbox-label">Recordar esta sesión</label>
+                </div>
+
+                <!-- Botones de acción -->
+                <button type="button" class="btn btn-primary-red w-100" onclick="login()">
+                    Acceder al Sistema
+                </button>
+
+                <button type="button" class="btn btn-secondary-gray w-100 mt-2" onclick="loginDemo()">
+                    <i class="fas fa-arrow-right"></i> Demo (admin / admin123)
+                </button>
+            </form>
+
+            <!-- Información de seguridad -->
+            <div class="security-info">
+                <i class="fas fa-shield-alt"></i>
+                <span>Conexión segura - Datos protegidos</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="login-footer">
+            <p>&copy; 2026 LosPrimosPrieto • Todos los derechos reservados</p>
+        </div>
+    </div>
+
+    <!-- Login JS -->
+    <script src="login.js"></script>
+    <script src="navigation.js"></script>
+    <script src="theme.js"></script>
+    <!-- Toggle in login header -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            try{
+                var header = document.querySelector('.login-header');
+                if(header){
+                    var btn = document.createElement('button');
+                    btn.id = 'themeToggle';
+                    btn.className = 'theme-switch';
+                    btn.setAttribute('aria-label','Cambiar tema');
+                    btn.innerHTML = '<i id="themeIcon" class="fas fa-moon"></i> <span id="themeLabel">Oscuro</span>';
+                    btn.style.position = 'absolute';
+                    btn.style.right = '16px';
+                    btn.style.top = '16px';
+                    header.appendChild(btn);
+                    
+                    // Actualizar el botón basándose en el tema actual
+                    var currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+                    var icon = btn.querySelector('#themeIcon');
+                    var label = btn.querySelector('#themeLabel');
+                    if(currentTheme === 'light'){
+                        icon.className = 'fas fa-sun';
+                        label.textContent = 'Claro';
+                        btn.classList.add('is-light-theme');
+                    } else {
+                        icon.className = 'fas fa-moon';
+                        label.textContent = 'Oscuro';
+                        btn.classList.remove('is-light-theme');
+                    }
+                }
+            }catch(e){/* ignore */}
+        });
+    </script>
+</body>
+</html>
